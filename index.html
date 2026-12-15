@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>RuangBaca — Perpustakaan Akademik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-nav="dashboard" aria-label="RuangBaca beranda">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8.5c4.2-1.6 7.9-.9 11 1.6v15c-3.1-2.5-6.8-3.2-11-1.6v-15Zm22 0c-4.2-1.6-7.9-.9-11 1.6v15c3.1-2.5 6.8-3.2 11-1.6v-15Z"/><path d="M16 10v15"/></svg></span>
+        <span class="brand-name">ruang<span>baca</span><small>PERPUSTAKAAN AKADEMIK</small></span>
+      </a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-link active" data-nav="dashboard"><span class="nav-icon">⌂</span>Beranda</button>
+        <button class="nav-link" data-nav="catalog"><span class="nav-icon">▤</span>Katalog buku</button>
+        <button class="nav-link" data-nav="courses"><span class="nav-icon">▦</span>Bacaan kuliah</button>
+        <button class="nav-link" data-nav="notes"><span class="nav-icon">✎</span>Catatan saya</button>
+        <button class="nav-link role-only lecturer-only" data-nav="teaching"><span class="nav-icon">▧</span>Kelola bacaan</button>
+        <button class="nav-link role-only admin-only" data-nav="admin"><span class="nav-icon">⚙</span>Panel pustakawan</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>Temukan bacaanmu</strong><p>Jelajahi koleksi dan temukan buku yang tepat untuk perjalanan belajarmu.</p><button data-nav="catalog">Jelajahi katalog <span>→</span></button></div>
+        <div class="sidebar-foot"><span class="online-dot"></span> Perpustakaan Kampus<br><span class="side-muted">Malang · Semester Ganjil 2026/27</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span>RuangBaca</span><span class="crumb-slash">/</span><strong id="pageCrumb">Beranda</strong></div>
+        <div class="top-actions">
+          <button class="icon-button scan-top" data-action="scan" title="Pindai QR" aria-label="Pindai QR">▦</button>
+          <div class="user-wrap">
+            <button class="user-button" id="userButton">
+              <span class="avatar" id="userAvatar">MA</span>
+              <span class="user-copy"><strong id="userName">Mahasiswa</strong><small id="userRole">Mahasiswa</small></span><span class="chevron">⌄</span>
+            </button>
+            <div class="user-menu hidden" id="userMenu">
+              <span class="menu-caption">LIHAT SEBAGAI</span>
+              <button data-role="student">🎓 Mahasiswa</button>
+              <button data-role="lecturer">👩‍🏫 Dosen</button>
+              <button data-role="admin">📚 Pustakawan</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div id="view" class="view-content"></div>
+      <footer class="page-footer"><span>© 2026 RuangBaca</span><span>Dibuat untuk mendukung literasi akademik.</span></footer>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
